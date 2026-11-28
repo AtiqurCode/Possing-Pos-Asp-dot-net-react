@@ -227,9 +227,9 @@ export default function ProductsPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-xl font-bold">Products</h2>
-          <p className="text-sm text-[var(--muted)]">
+          <p className="text-sm text-(--muted)">
             Catalog + on-hand qty · inline price/qty ·{' '}
-            <Link to="/inventory" className="text-[var(--accent)] hover:underline">
+            <Link to="/inventory" className="text-(--accent) hover:underline">
               Inventory ledger
             </Link>
           </p>
@@ -255,7 +255,7 @@ export default function ProductsPage() {
         </label>
       </div>
 
-      {error && <div className="text-sm text-[var(--danger)]">{error}</div>}
+      {error && <div className="text-sm text-(--danger)">{error}</div>}
 
       {showForm && isAdmin && (
         <form onSubmit={onSubmit} className="panel p-3 grid md:grid-cols-2 gap-3">
@@ -361,9 +361,9 @@ export default function ProductsPage() {
                 />
               </label>
               {formPreview && (
-                <img src={formPreview} alt="" className="h-16 w-16 object-cover border border-[var(--line)] rounded" />
+                <img src={formPreview} alt="" className="h-16 w-16 object-cover border border-(--line) rounded" />
               )}
-              <span className="text-xs text-[var(--muted)]">jpg/png/webp/gif · max 5MB</span>
+              <span className="text-xs text-(--muted)">jpg/png/webp/gif · max 5MB</span>
             </div>
           </div>
 
@@ -400,11 +400,11 @@ export default function ProductsPage() {
                 return (
                   <tr key={p.id} className={dirty ? 'bg-[#fff8e8]' : undefined}>
                     <td>
-                      <label className={`block h-12 w-12 border border-[var(--line)] rounded overflow-hidden bg-[#f3f6f9] ${isAdmin ? 'cursor-pointer' : ''}`}>
+                      <label className={`block h-12 w-12 border border-(--line) rounded overflow-hidden bg-[#f3f6f9] ${isAdmin ? 'cursor-pointer' : ''}`}>
                         {img ? (
                           <img src={img} alt="" className="h-full w-full object-cover" />
                         ) : (
-                          <span className="h-full w-full grid place-items-center text-[10px] text-[var(--muted)]">N/A</span>
+                          <span className="h-full w-full grid place-items-center text-[10px] text-(--muted)">N/A</span>
                         )}
                         {isAdmin && (
                           <input
@@ -419,14 +419,14 @@ export default function ProductsPage() {
                     <td className="mono">#{p.sequenceNumber}</td>
                     <td className="mono">{p.sku}</td>
                     <td className="font-medium">{p.name}</td>
-                    <td className="text-[var(--muted)]">{p.categoryName} / {p.subCategoryName}</td>
+                    <td className="text-(--muted)">{p.categoryName} / {p.subCategoryName}</td>
                     <td>
                       {isAdmin ? (
                         <input
                           type="number"
                           min={0}
                           step="0.01"
-                          className={`field !py-1 w-24 mono ${dirty ? 'border-[var(--warn)]' : ''}`}
+                          className={`field !py-1 w-24 mono ${dirty ? 'border-(--warn)' : ''}`}
                           value={d.price}
                           onChange={(e) =>
                             setDrafts((prev) => ({
@@ -447,7 +447,7 @@ export default function ProductsPage() {
                         <input
                           type="number"
                           min={0}
-                          className={`field !py-1 w-20 mono ${dirty ? 'border-[var(--warn)]' : ''} ${p.isLowStock ? 'text-[var(--danger)] font-semibold' : ''}`}
+                          className={`field !py-1 w-20 mono ${dirty ? 'border-(--warn)' : ''} ${p.isLowStock ? 'text-(--danger) font-semibold' : ''}`}
                           value={d.quantity}
                           onChange={(e) =>
                             setDrafts((prev) => ({
@@ -460,16 +460,16 @@ export default function ProductsPage() {
                           disabled={savingId === p.id}
                         />
                       ) : (
-                        <span className={`mono ${p.isLowStock ? 'text-[var(--danger)] font-semibold' : ''}`}>{p.quantity}</span>
+                        <span className={`mono ${p.isLowStock ? 'text-(--danger) font-semibold' : ''}`}>{p.quantity}</span>
                       )}
                     </td>
                     <td>
                       {savingId === p.id
                         ? 'Saving…'
                         : dirty
-                          ? <span className="text-[var(--warn)]">Unsaved</span>
+                          ? <span className="text-(--warn)">Unsaved</span>
                           : p.isLowStock
-                            ? <span className="text-[var(--warn)]">Low</span>
+                            ? <span className="text-(--warn)">Low</span>
                             : p.isActive
                               ? 'Active'
                               : 'Inactive'}
@@ -477,10 +477,10 @@ export default function ProductsPage() {
                     {isAdmin && (
                       <td className="space-x-2">
                         {dirty && (
-                          <button onClick={() => void saveStock(p)} className="text-[var(--pay)] hover:underline">Save</button>
+                          <button onClick={() => void saveStock(p)} className="text-(--pay) hover:underline">Save</button>
                         )}
-                        <button onClick={() => openEdit(p)} className="text-[var(--accent)] hover:underline">Edit</button>
-                        <button onClick={() => deleteMutation.mutate(p.id)} className="text-[var(--danger)] hover:underline">Deactivate</button>
+                        <button onClick={() => openEdit(p)} className="text-(--accent) hover:underline">Edit</button>
+                        <button onClick={() => deleteMutation.mutate(p.id)} className="text-(--danger) hover:underline">Deactivate</button>
                       </td>
                     )}
                   </tr>

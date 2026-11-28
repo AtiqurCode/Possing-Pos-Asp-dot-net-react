@@ -11,7 +11,7 @@ export default function LoginPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  if (!ready) return <p className="p-6 text-sm text-[var(--muted)]">Checking session…</p>
+  if (!ready) return <p className="p-6 text-sm text-(--muted)">Checking session…</p>
   if (token) return <Navigate to="/pos" replace />
 
   async function onSubmit(e: FormEvent) {
@@ -32,7 +32,7 @@ export default function LoginPage() {
     <div className="min-h-screen grid place-items-center p-4 bg-[#d7dde3]">
       <div className="w-full max-w-sm panel p-6">
         <div className="mb-5">
-          <div className="text-xs font-semibold tracking-widest text-[var(--muted)]">TERMINAL LOGIN</div>
+          <div className="text-xs font-semibold tracking-widest text-(--muted)">TERMINAL LOGIN</div>
           <h1 className="text-2xl font-bold mt-1">Possing POS</h1>
         </div>
         <form onSubmit={onSubmit} className="space-y-3">
@@ -49,12 +49,12 @@ export default function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
             />
           </label>
-          {error && <div className="text-sm text-[var(--danger)]">{error}</div>}
+          {error && <div className="text-sm text-(--danger)">{error}</div>}
           <button disabled={loading} className="btn btn-primary w-full">
             {loading ? 'Signing in…' : 'Open register'}
           </button>
         </form>
-        <p className="mt-4 text-xs text-[var(--muted)]">admin / admin123 · cashier / cashier123</p>
+        <p className="mt-4 text-xs text-(--muted)">admin / admin123 · cashier / cashier123</p>
       </div>
     </div>
   )

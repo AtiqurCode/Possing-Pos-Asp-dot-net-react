@@ -69,7 +69,7 @@ export default function PosCheckoutAside({
   return (
     <aside className="panel hidden lg:flex flex-col min-h-0 overflow-y-auto">
       <div
-        className="px-4 pt-4 pb-3 border-b border-[var(--line)] shrink-0"
+        className="px-4 pt-4 pb-3 border-b border-(--line) shrink-0"
         style={{
           background: canCharge
             ? 'linear-gradient(180deg, #e8f5ee 0%, #ffffff 100%)'
@@ -77,26 +77,26 @@ export default function PosCheckoutAside({
         }}
       >
         <div className="flex items-center justify-between gap-2 mb-1">
-          <span className="text-xs font-semibold tracking-wide text-[var(--muted)] uppercase">
+          <span className="text-xs font-semibold tracking-wide text-(--muted) uppercase">
             Amount due
           </span>
-          <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--chip)] text-[var(--muted)]">
+          <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-(--chip) text-(--muted)">
             {itemCount} item{itemCount === 1 ? '' : 's'}
           </span>
         </div>
-        <div className="mono text-[2.35rem] font-bold leading-none tracking-tight text-[var(--ink)]">
-          <span className="text-lg font-semibold text-[var(--muted)] mr-1">{currency}</span>
+        <div className="mono text-[2.35rem] font-bold leading-none tracking-tight text-(--ink)">
+          <span className="text-lg font-semibold text-(--muted) mr-1">{currency}</span>
           {total.toFixed(2)}
         </div>
       </div>
 
-      <div className="px-4 py-3 border-b border-[var(--line)] space-y-2 shrink-0 bg-[#f7fafc]">
+      <div className="px-4 py-3 border-b border-(--line) space-y-2 shrink-0 bg-[#f7fafc]">
         <div className="flex items-center justify-between gap-2">
-          <div className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wide">
+          <div className="text-xs font-semibold text-(--muted) uppercase tracking-wide">
             Member <span className="font-normal normal-case">(optional · F12)</span>
           </div>
           {(customerMobile || customerName) && (
-            <button type="button" className="text-[10px] text-[var(--muted)] hover:underline" onClick={onClearMember}>
+            <button type="button" className="text-[10px] text-(--muted) hover:underline" onClick={onClearMember}>
               Clear
             </button>
           )}
@@ -129,18 +129,18 @@ export default function PosCheckoutAside({
           onChange={(e) => onCustomerName(e.target.value)}
           aria-label="Member name"
         />
-        {memberHint && <div className="text-[11px] text-[var(--muted)]">{memberHint}</div>}
+        {memberHint && <div className="text-[11px] text-(--muted)">{memberHint}</div>}
       </div>
 
-      <div className="px-4 py-3 space-y-1.5 text-sm border-b border-[var(--line)] shrink-0">
+      <div className="px-4 py-3 space-y-1.5 text-sm border-b border-(--line) shrink-0">
         <div className="flex justify-between gap-3">
-          <span className="text-[var(--muted)]">Subtotal</span>
+          <span className="text-(--muted)">Subtotal</span>
           <span className="mono">
             {currency} {subTotal.toFixed(2)}
           </span>
         </div>
         {discountAmount > 0 && (
-          <div className="flex justify-between gap-3 text-[var(--warn)]">
+          <div className="flex justify-between gap-3 text-(--warn)">
             <span>Discount (−{discountPct}%)</span>
             <span className="mono">
               −{currency} {discountAmount.toFixed(2)}
@@ -149,14 +149,14 @@ export default function PosCheckoutAside({
         )}
         {vatPercent > 0 && (
           <div className="flex justify-between gap-3">
-            <span className="text-[var(--muted)]">{vatLabel}</span>
+            <span className="text-(--muted)">{vatLabel}</span>
             <span className="mono">
               {inclusive ? '' : '+'}
               {currency} {taxAmount.toFixed(2)}
             </span>
           </div>
         )}
-        <div className="flex justify-between gap-3 pt-1.5 border-t border-dashed border-[var(--line)] font-semibold">
+        <div className="flex justify-between gap-3 pt-1.5 border-t border-dashed border-(--line) font-semibold">
           <span>Total</span>
           <span className="mono">
             {currency} {total.toFixed(2)}
@@ -164,8 +164,8 @@ export default function PosCheckoutAside({
         </div>
       </div>
 
-      <div className="px-4 py-3 border-b border-[var(--line)] shrink-0">
-        <div className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wide mb-2">
+      <div className="px-4 py-3 border-b border-(--line) shrink-0">
+        <div className="text-xs font-semibold text-(--muted) uppercase tracking-wide mb-2">
           Discount <span className="font-normal normal-case">(F8–F11)</span>
         </div>
         <div className="grid grid-cols-4 gap-1.5">
@@ -187,7 +187,7 @@ export default function PosCheckoutAside({
 
       <div className="px-4 py-3 flex flex-col gap-3 flex-1">
         <div>
-          <div className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wide mb-2">
+          <div className="text-xs font-semibold text-(--muted) uppercase tracking-wide mb-2">
             Pay with
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -206,7 +206,7 @@ export default function PosCheckoutAside({
                 <span className="text-base">{m}</span>
                 <span
                   className={`text-[10px] font-normal ${
-                    paymentMethod === m ? 'opacity-80' : 'text-[var(--muted)]'
+                    paymentMethod === m ? 'opacity-80' : 'text-(--muted)'
                   }`}
                 >
                   {m === 'Cash' ? 'F2 charge · F6' : 'F3 charge · F7'}
@@ -238,7 +238,7 @@ export default function PosCheckoutAside({
             Clear · F4
           </button>
           {lastSale ? (
-            <button type="button" className="btn btn-ghost btn-sm text-[var(--accent)]" onClick={onPrintSlip}>
+            <button type="button" className="btn btn-ghost btn-sm text-(--accent)" onClick={onPrintSlip}>
               Print · F5
             </button>
           ) : (
@@ -248,14 +248,14 @@ export default function PosCheckoutAside({
 
         {lastSale && (
           <div className="rounded border border-[#b7e0c5] bg-[#eef8f1] px-3 py-2 text-xs">
-            <div className="font-semibold text-[var(--pay)]">Last sale paid</div>
-            <div className="mono text-[var(--muted)] mt-0.5">
+            <div className="font-semibold text-(--pay)">Last sale paid</div>
+            <div className="mono text-(--muted) mt-0.5">
               {lastSale.invoiceNo} · {currency} {lastSale.total.toFixed(2)}
             </div>
           </div>
         )}
 
-        <p className="mt-auto pt-2 text-[10px] text-[var(--muted)] leading-relaxed">
+        <p className="mt-auto pt-2 text-[10px] text-(--muted) leading-relaxed">
           F1 shortcuts · scan stays focused for full keyboard sell
         </p>
       </div>

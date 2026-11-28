@@ -105,7 +105,7 @@ export default function Layout() {
             aria-label="Close menu overlay"
             onClick={() => setOpen(false)}
           />
-          <aside className="absolute left-0 top-0 h-full w-[min(300px,86vw)] bg-[var(--topbar-2)] text-white p-4 shadow-xl flex flex-col gap-2">
+          <aside className="absolute left-0 top-0 h-full w-[min(300px,86vw)] bg-(--topbar-2) text-white p-4 shadow-xl flex flex-col gap-2">
             <div className="font-bold text-lg mb-2">Menu</div>
             <div className="text-xs text-white/60 mb-3 sm:hidden">
               {user?.username} · {user?.role}

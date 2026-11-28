@@ -13,7 +13,7 @@ export default function SalesPage() {
     <div className="page space-y-3">
       <div>
         <h2 className="text-xl font-bold">Receipts</h2>
-        <p className="text-sm text-[var(--muted)]">Sale history with customer + discount</p>
+        <p className="text-sm text-(--muted)">Sale history with customer + discount</p>
       </div>
 
       <div className="table-wrap">
@@ -45,10 +45,10 @@ export default function SalesPage() {
                     {s.customerName || s.customerMobile ? (
                       <div>
                         <div>{s.customerName || '—'}</div>
-                        <div className="mono text-xs text-[var(--muted)]">{s.customerMobile}</div>
+                        <div className="mono text-xs text-(--muted)">{s.customerMobile}</div>
                       </div>
                     ) : (
-                      <span className="text-[var(--muted)]">Walk-in</span>
+                      <span className="text-(--muted)">Walk-in</span>
                     )}
                   </td>
                   <td className="mono">{s.itemCount}</td>
@@ -58,7 +58,7 @@ export default function SalesPage() {
                   <td className="mono font-semibold">{money(currency, s.total)}</td>
                   <td>
                     <button
-                      className="text-[var(--accent)] hover:underline"
+                      className="text-(--accent) hover:underline"
                       onClick={() => reportsApi.download(`/reports/sales/${s.id}/slip.pdf`, `${s.invoiceNo}.pdf`)}
                     >
                       PDF
@@ -67,7 +67,7 @@ export default function SalesPage() {
                 </tr>
               ))}
               {sales.length === 0 && (
-                <tr><td colSpan={10} className="text-[var(--muted)]">No receipts yet</td></tr>
+                <tr><td colSpan={10} className="text-(--muted)">No receipts yet</td></tr>
               )}
             </tbody>
           </table>

@@ -54,9 +54,9 @@ export default function CategoriesPage() {
     <div className="page space-y-3">
       <div>
         <h2 className="text-xl font-bold">Catalog</h2>
-        <p className="text-sm text-[var(--muted)]">Categories and subcategories</p>
+        <p className="text-sm text-(--muted)">Categories and subcategories</p>
       </div>
-      {error && <div className="text-sm text-[var(--danger)]">{error}</div>}
+      {error && <div className="text-sm text-(--danger)">{error}</div>}
 
       <div className="grid lg:grid-cols-2 gap-3">
         <section className="panel p-3 space-y-3">
@@ -72,14 +72,14 @@ export default function CategoriesPage() {
             <input className="field flex-1" placeholder="New category" value={catName} onChange={(e) => setCatName(e.target.value)} required />
             <button className="btn btn-primary">Add</button>
           </form>
-          <ul className="divide-y divide-[var(--line)]">
+          <ul className="divide-y divide-(--line)">
             {categories.map((c) => (
               <li key={c.id} className="py-2 flex justify-between gap-3">
                 <div>
                   <div className="font-medium">{c.name}</div>
-                  <div className="text-xs text-[var(--muted)]">{c.subCategoryCount} subcategories</div>
+                  <div className="text-xs text-(--muted)">{c.subCategoryCount} subcategories</div>
                 </div>
-                <button onClick={() => deleteCat.mutate(c.id)} className="text-sm text-[var(--danger)]">Delete</button>
+                <button onClick={() => deleteCat.mutate(c.id)} className="text-sm text-(--danger)">Delete</button>
               </li>
             ))}
           </ul>
@@ -106,14 +106,14 @@ export default function CategoriesPage() {
               <button className="btn btn-primary">Add</button>
             </div>
           </form>
-          <ul className="divide-y divide-[var(--line)]">
+          <ul className="divide-y divide-(--line)">
             {subCategories.map((s) => (
               <li key={s.id} className="py-2 flex justify-between gap-3">
                 <div>
                   <div className="font-medium">{s.name}</div>
-                  <div className="text-xs text-[var(--muted)]">{s.categoryName} · {s.productCount} products</div>
+                  <div className="text-xs text-(--muted)">{s.categoryName} · {s.productCount} products</div>
                 </div>
-                <button onClick={() => deleteSub.mutate(s.id)} className="text-sm text-[var(--danger)]">Delete</button>
+                <button onClick={() => deleteSub.mutate(s.id)} className="text-sm text-(--danger)">Delete</button>
               </li>
             ))}
           </ul>

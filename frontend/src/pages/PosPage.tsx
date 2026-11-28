@@ -424,18 +424,18 @@ export default function PosPage() {
 
         <div className="panel flex-1 min-h-0 overflow-auto">
           {cart.length === 0 ? (
-            <p className="p-8 text-center text-[var(--muted)] text-sm">
+            <p className="p-8 text-center text-(--muted) text-sm">
               Scan or type code · Enter · F1 for keys
             </p>
           ) : (
-            <ul className="divide-y divide-[var(--line)]">
+            <ul className="divide-y divide-(--line)">
               {cart.map((line, i) => {
                 const active = i === selectedIdx
                 return (
                   <li
                     key={line.product.id}
                     className={`px-3 py-2 flex items-center gap-2 cursor-pointer ${
-                      active ? 'bg-[#e8f0fa] ring-1 ring-inset ring-[var(--accent)]' : ''
+                      active ? 'bg-[#e8f0fa] ring-1 ring-inset ring-(--accent)' : ''
                     }`}
                     onClick={() => {
                       setSelectedIdx(i)
@@ -444,7 +444,7 @@ export default function PosPage() {
                   >
                     <div className="flex-1 min-w-0">
                       <div className="font-medium truncate text-sm">{line.product.name}</div>
-                      <div className="mono text-xs text-[var(--muted)]">
+                      <div className="mono text-xs text-(--muted)">
                         {currency} {line.product.price.toFixed(2)}
                       </div>
                     </div>
@@ -488,7 +488,7 @@ export default function PosPage() {
                 key={p.id}
                 type="button"
                 onClick={() => addProduct(p)}
-                className="text-left border border-[var(--line)] rounded px-2 py-2 hover:bg-[#f3f7fb] active:bg-[#e8eef5] bg-white min-h-[64px]"
+                className="text-left border border-(--line) rounded px-2 py-2 hover:bg-[#f3f7fb] active:bg-[#e8eef5] bg-white min-h-[64px]"
               >
                 <div className="font-medium text-xs truncate">{p.name}</div>
                 <div className="mono text-xs font-semibold mt-0.5">
@@ -535,10 +535,10 @@ export default function PosPage() {
         onFocusScan={focusScan}
       />
 
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[var(--line)] bg-white p-2.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-(--line) bg-white p-2.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
         <div className="flex gap-2 items-stretch">
           <div className="flex-1 min-w-0 self-center">
-            <div className="text-[10px] uppercase tracking-wide text-[var(--muted)] font-semibold">Due</div>
+            <div className="text-[10px] uppercase tracking-wide text-(--muted) font-semibold">Due</div>
             <div className="mono font-bold text-xl leading-tight truncate">
               {currency} {total.toFixed(2)}
             </div>

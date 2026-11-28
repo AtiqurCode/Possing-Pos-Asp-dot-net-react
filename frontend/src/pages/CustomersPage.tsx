@@ -37,7 +37,7 @@ export default function CustomersPage() {
     <div className="page space-y-3">
       <div>
         <h2 className="text-xl font-bold">Members</h2>
-        <p className="text-sm text-[var(--muted)]">Optional customer profiles linked by mobile</p>
+        <p className="text-sm text-(--muted)">Optional customer profiles linked by mobile</p>
       </div>
 
       <form onSubmit={onSubmit} className="panel p-3 grid sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] gap-3 items-end">
@@ -51,7 +51,7 @@ export default function CustomersPage() {
         </label>
         <button className="btn btn-primary w-full lg:w-auto sm:col-span-2 lg:col-span-1">Save member</button>
       </form>
-      {error && <div className="text-sm text-[var(--danger)]">{error}</div>}
+      {error && <div className="text-sm text-(--danger)">{error}</div>}
 
       <div className="flex gap-2">
         <input
@@ -89,7 +89,7 @@ export default function CustomersPage() {
                 </tr>
               ))}
               {customers.length === 0 && (
-                <tr><td colSpan={6} className="text-[var(--muted)]">No members yet</td></tr>
+                <tr><td colSpan={6} className="text-(--muted)">No members yet</td></tr>
               )}
             </tbody>
           </table>

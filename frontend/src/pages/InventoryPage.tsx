@@ -87,31 +87,31 @@ export default function InventoryPage() {
   }
 
   function typeClass(t: string) {
-    if (t === 'Received') return 'text-[var(--pay)]'
-    if (t === 'Sold') return 'text-[var(--accent)]'
-    if (t === 'Missing') return 'text-[var(--danger)]'
-    return 'text-[var(--warn)]'
+    if (t === 'Received') return 'text-(--pay)'
+    if (t === 'Sold') return 'text-(--accent)'
+    if (t === 'Missing') return 'text-(--danger)'
+    return 'text-(--warn)'
   }
 
   return (
     <div className="page space-y-3">
       <div>
         <h2 className="text-xl font-bold">Inventory history</h2>
-        <p className="text-sm text-[var(--muted)]">
+        <p className="text-sm text-(--muted)">
           Ledger of stock in, sold, missing, and adjustments — keeps a future-proof audit trail
         </p>
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-2">
         {[
-          { label: 'Received', value: summary?.received ?? 0, cls: 'text-[var(--pay)]' },
-          { label: 'Sold', value: summary?.sold ?? 0, cls: 'text-[var(--accent)]' },
-          { label: 'Missing', value: summary?.missing ?? 0, cls: 'text-[var(--danger)]' },
+          { label: 'Received', value: summary?.received ?? 0, cls: 'text-(--pay)' },
+          { label: 'Sold', value: summary?.sold ?? 0, cls: 'text-(--accent)' },
+          { label: 'Missing', value: summary?.missing ?? 0, cls: 'text-(--danger)' },
           { label: 'On hand', value: summary?.onHand ?? 0, cls: '' },
-          { label: 'Net (ledger)', value: summary?.netChange ?? 0, cls: 'text-[var(--muted)]' },
+          { label: 'Net (ledger)', value: summary?.netChange ?? 0, cls: 'text-(--muted)' },
         ].map((c) => (
           <div key={c.label} className="panel p-3">
-            <div className="text-xs text-[var(--muted)] uppercase tracking-wide">{c.label}</div>
+            <div className="text-xs text-(--muted) uppercase tracking-wide">{c.label}</div>
             <div className={`mono text-2xl font-bold ${c.cls}`}>{c.value}</div>
           </div>
         ))}
@@ -237,7 +237,7 @@ export default function InventoryPage() {
                   <td className="whitespace-nowrap">{new Date(m.createdAt).toLocaleString()}</td>
                   <td>
                     <div className="font-medium">{m.productName}</div>
-                    <div className="mono text-xs text-[var(--muted)]">
+                    <div className="mono text-xs text-(--muted)">
                       #{m.sequenceNumber} · {m.sku}
                     </div>
                   </td>
@@ -251,13 +251,13 @@ export default function InventoryPage() {
                   <td className="mono text-sm">
                     {m.quantityBefore} → {m.quantityAfter}
                   </td>
-                  <td className="text-sm text-[var(--muted)]">{m.note || '—'}</td>
+                  <td className="text-sm text-(--muted)">{m.note || '—'}</td>
                   <td className="text-sm">{m.userName || '—'}</td>
                 </tr>
               ))}
               {movements.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="text-[var(--muted)]">
+                  <td colSpan={7} className="text-(--muted)">
                     No movements yet — sell, receive stock, or mark missing to build history
                   </td>
                 </tr>

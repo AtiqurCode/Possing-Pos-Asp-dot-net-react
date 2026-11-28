@@ -36,7 +36,7 @@ export default function ReportsPage() {
       <div className="flex flex-col lg:flex-row lg:flex-wrap lg:items-end justify-between gap-3">
         <div>
           <h2 className="text-xl font-bold">Sales reports</h2>
-          <p className="text-sm text-[var(--muted)]">Charts on screen · PDF export optional</p>
+          <p className="text-sm text-(--muted)">Charts on screen · PDF export optional</p>
         </div>
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 items-end w-full lg:w-auto">
           <label className="text-sm font-medium col-span-1">
@@ -69,7 +69,7 @@ export default function ReportsPage() {
       </div>
 
       {isLoading && <p>Loading analytics…</p>}
-      {error && <p className="text-[var(--danger)]">Failed to load analytics.</p>}
+      {error && <p className="text-(--danger)">Failed to load analytics.</p>}
 
       {data && (
         <>
@@ -180,5 +180,5 @@ export default function ReportsPage() {
 }
 
 function Empty() {
-  return <div className="h-full grid place-items-center text-sm text-[var(--muted)]">No data for this month</div>
+  return <div className="h-full grid place-items-center text-sm text-(--muted)">No data for this month</div>
 }

@@ -26,7 +26,7 @@ export default function DashboardPage() {
   })
 
   if (isLoading) return <p>Loading register…</p>
-  if (error || !data) return <p className="text-[var(--danger)]">Failed to load dashboard.</p>
+  if (error || !data) return <p className="text-(--danger)">Failed to load dashboard.</p>
 
   const pieData = data.todayPaymentBreakdown.map((p) => ({ name: p.name, value: Number(p.amount) }))
 
@@ -35,7 +35,7 @@ export default function DashboardPage() {
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div>
           <h2 className="text-xl font-bold">Register overview</h2>
-          <p className="text-sm text-[var(--muted)]">Live sales + stock alerts</p>
+          <p className="text-sm text-(--muted)">Live sales + stock alerts</p>
         </div>
         <Link to="/pos" className="btn btn-pay w-full sm:w-auto">Open Sell screen</Link>
       </div>
@@ -55,7 +55,7 @@ export default function DashboardPage() {
         </div>
         <div className="stat">
           <div className="label">Low stock</div>
-          <div className={`value ${data.lowStockCount ? 'text-[var(--danger)]' : ''}`}>{data.lowStockCount}</div>
+          <div className={`value ${data.lowStockCount ? 'text-(--danger)' : ''}`}>{data.lowStockCount}</div>
         </div>
       </div>
 
@@ -79,7 +79,7 @@ export default function DashboardPage() {
           <div className="font-semibold mb-2">Today · payment mix</div>
           <div className="h-48 sm:h-56">
             {pieData.length === 0 ? (
-              <div className="h-full grid place-items-center text-[var(--muted)] text-sm">No sales yet today</div>
+              <div className="h-full grid place-items-center text-(--muted) text-sm">No sales yet today</div>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
@@ -97,9 +97,9 @@ export default function DashboardPage() {
       </div>
 
       <div className="panel overflow-hidden">
-        <div className="px-3 py-2 border-b border-[var(--line)] flex justify-between bg-[#f2f5f8]">
+        <div className="px-3 py-2 border-b border-(--line) flex justify-between bg-[#f2f5f8]">
           <span className="font-semibold">Low stock</span>
-          <Link to="/products?lowStock=1" className="text-sm text-[var(--accent)]">Manage stock</Link>
+          <Link to="/products?lowStock=1" className="text-sm text-(--accent)">Manage stock</Link>
         </div>
         <div className="table-wrap border-0">
           <table className="data-table">
@@ -113,13 +113,13 @@ export default function DashboardPage() {
             </thead>
             <tbody>
               {data.lowStockProducts.length === 0 ? (
-                <tr><td colSpan={4} className="text-[var(--muted)]">Stock levels OK</td></tr>
+                <tr><td colSpan={4} className="text-(--muted)">Stock levels OK</td></tr>
               ) : (
                 data.lowStockProducts.map((p) => (
                   <tr key={p.id}>
                     <td className="font-medium">{p.name}</td>
-                    <td className="mono text-[var(--muted)]">#{p.sequenceNumber} / {p.sku}</td>
-                    <td className="mono text-[var(--danger)] font-semibold">{p.quantity}</td>
+                    <td className="mono text-(--muted)">#{p.sequenceNumber} / {p.sku}</td>
+                    <td className="mono text-(--danger) font-semibold">{p.quantity}</td>
                     <td className="mono">{p.minStockLevel}</td>
                   </tr>
                 ))
