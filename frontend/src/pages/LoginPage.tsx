@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { getErrorMessage } from '../api/client'
 import { useAuth } from '../auth/AuthContext'
+import Logo from '../components/Logo'
 
 export default function LoginPage() {
   const { login, token, ready } = useAuth()
@@ -31,9 +32,12 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen grid place-items-center p-4 bg-[#d7dde3]">
       <div className="w-full max-w-sm panel p-6">
-        <div className="mb-5">
-          <div className="text-xs font-semibold tracking-widest text-(--muted)">TERMINAL LOGIN</div>
-          <h1 className="text-2xl font-bold mt-1">Possing POS</h1>
+        <div className="mb-5 flex items-center gap-3">
+          <Logo className="size-12 shrink-0 text-(--accent)" />
+          <div>
+            <div className="text-xs font-semibold tracking-widest text-(--muted)">TERMINAL LOGIN</div>
+            <h1 className="text-2xl font-bold mt-1">Possing POS</h1>
+          </div>
         </div>
         <form onSubmit={onSubmit} className="space-y-3">
           <label className="block text-sm">

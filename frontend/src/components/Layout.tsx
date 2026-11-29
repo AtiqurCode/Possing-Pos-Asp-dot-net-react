@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import Logo from './Logo'
 
 const links = [
   { to: '/', label: 'Register' },
@@ -48,7 +49,10 @@ export default function Layout() {
             {open ? 'Close' : 'Menu'}
           </button>
 
-          <div className="font-bold tracking-wide">POSSING</div>
+          <NavLink to="/" end className="flex items-center gap-2 shrink-0 font-bold tracking-wide">
+            <Logo className="size-8 text-(--accent)" />
+            <span>POSSING</span>
+          </NavLink>
 
           <nav className="hidden lg:flex flex-wrap gap-1 flex-1 ml-3">
             {visible.map((link) => (
@@ -106,7 +110,10 @@ export default function Layout() {
             onClick={() => setOpen(false)}
           />
           <aside className="absolute left-0 top-0 h-full w-[min(300px,86vw)] bg-(--topbar-2) text-white p-4 shadow-xl flex flex-col gap-2">
-            <div className="font-bold text-lg mb-2">Menu</div>
+            <div className="flex items-center gap-2 font-bold text-lg mb-2">
+              <Logo className="size-8 text-(--accent)" />
+              POSSING
+            </div>
             <div className="text-xs text-white/60 mb-3 sm:hidden">
               {user?.username} · {user?.role}
             </div>
