@@ -22,11 +22,15 @@ type Props = {
   customerName: string
   customerMobile: string
   memberHint: string
+  memberIsNew: boolean
+  memberSaving: boolean
   memberRef: RefObject<HTMLInputElement | null>
+  memberNameRef: RefObject<HTMLInputElement | null>
   onClearMember: () => void
   onCustomerMobile: (v: string) => void
   onCustomerName: (v: string) => void
   onLookupMember: () => void
+  onSaveMember: () => void
   onDiscount: (pct: number) => void
   onPay: (m: 'Cash' | 'Card') => void
   onCharge: () => void
@@ -54,11 +58,15 @@ export default function PosCheckoutAside({
   customerName,
   customerMobile,
   memberHint,
+  memberIsNew,
+  memberSaving,
   memberRef,
+  memberNameRef,
   onClearMember,
   onCustomerMobile,
   onCustomerName,
   onLookupMember,
+  onSaveMember,
   onDiscount,
   onPay,
   onCharge,
@@ -109,7 +117,9 @@ export default function PosCheckoutAside({
             placeholder="Mobile"
             value={customerMobile}
             onChange={(e) => onCustomerMobile(e.target.value)}
-            onBlur={onLookupMember}
+            onBlur={() => {
+              if (!memberIsNew) onLookupMember()
+            }}
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 e.preventDefault()
@@ -118,18 +128,48 @@ export default function PosCheckoutAside({
             }}
             aria-label="Member mobile"
           />
-          <button type="button" className="btn btn-ghost btn-sm shrink-0" onClick={onLookupMember}>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm shrink-0"
+            onClick={onLookupMember}
+            disabled={memberSaving}
+          >
             Find
           </button>
         </div>
-        <input
-          className="field !min-h-10 !py-1.5 text-sm"
-          placeholder="Name (optional)"
-          value={customerName}
-          onChange={(e) => onCustomerName(e.target.value)}
-          aria-label="Member name"
-        />
-        {memberHint && <div className="text-[11px] text-(--muted)">{memberHint}</div>}
+        <div className="flex gap-2">
+          <input
+            ref={memberNameRef}
+            className={`field !min-h-10 !py-1.5 text-sm flex-1 ${
+              memberIsNew ? 'border-(--accent)' : ''
+            }`}
+            placeholder={memberIsNew ? 'Name for new member' : 'Name (optional)'}
+            value={customerName}
+            onChange={(e) => onCustomerName(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault()
+                if (memberIsNew || customerMobile.trim()) onSaveMember()
+              }
+            }}
+            aria-label="Member name"
+          />
+          {memberIsNew && (
+            <button
+              type="button"
+              className="btn btn-primary btn-sm shrink-0"
+              onClick={onSaveMember}
+              disabled={memberSaving || !customerName.trim()}
+            >
+              {memberSaving ? '…' : 'Save'}
+            </button>
+          )}
+        </div>
+        {memberHint && (
+          <div className={`text-[11px] ${memberIsNew ? 'text-(--accent)' : 'text-(--muted)'}`}>
+            {memberHint}
+          </div>
+        )}
       </div>
 
       <div className="px-4 py-3 space-y-1.5 text-sm border-b border-(--line) shrink-0">

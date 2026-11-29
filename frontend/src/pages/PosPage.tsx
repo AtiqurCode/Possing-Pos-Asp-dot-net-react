@@ -10,6 +10,7 @@ import { computePosTotals, parseQtyCode } from './pos/totals'
 export default function PosPage() {
   const inputRef = useRef<HTMLInputElement>(null)
   const memberRef = useRef<HTMLInputElement>(null)
+  const memberNameRef = useRef<HTMLInputElement>(null)
   const cartRef = useRef<CartLine[]>([])
   const payRef = useRef<'Cash' | 'Card'>('Cash')
   const discountRef = useRef(0)
@@ -27,6 +28,8 @@ export default function PosPage() {
   const [customerName, setCustomerName] = useState('')
   const [customerMobile, setCustomerMobile] = useState('')
   const [memberHint, setMemberHint] = useState('')
+  const [memberIsNew, setMemberIsNew] = useState(false)
+  const [memberSaving, setMemberSaving] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [lastSale, setLastSale] = useState<Sale | null>(null)
@@ -129,6 +132,8 @@ export default function PosPage() {
     setCustomerName('')
     setCustomerMobile('')
     setMemberHint('')
+    setMemberIsNew(false)
+    setMemberSaving(false)
   }
 
   function clearCart() {
@@ -141,19 +146,67 @@ export default function PosPage() {
     focusScan()
   }
 
+  function applyMember(c: { name: string; mobile: string; membershipCode: string; visitCount: number }, created: boolean) {
+    setCustomerName(c.name)
+    setCustomerMobile(c.mobile)
+    setMemberIsNew(false)
+    setMemberHint(
+      created
+        ? `${c.membershipCode} · new member`
+        : `${c.membershipCode} · ${c.visitCount} visits`,
+    )
+    setMessage(created ? `Member created · ${c.name || c.mobile}` : `Member · ${c.name || c.mobile}`)
+    setError('')
+  }
+
+  async function saveNewMember() {
+    const mobile = customerMobileRef.current.trim()
+    const name = customerNameRef.current.trim()
+    if (!mobile) {
+      setError('Enter a mobile number')
+      memberRef.current?.focus()
+      return
+    }
+    if (!name) {
+      setMemberIsNew(true)
+      setMemberHint('Not found — type a name, then Save')
+      memberNameRef.current?.focus()
+      return
+    }
+    setMemberSaving(true)
+    try {
+      const c = await customersApi.upsert(name, mobile)
+      applyMember(c, true)
+      focusScan()
+    } catch (err) {
+      setMemberIsNew(true)
+      setMemberHint('Could not save — check mobile / name')
+      setError(getErrorMessage(err, 'Could not save member'))
+    } finally {
+      setMemberSaving(false)
+    }
+  }
+
   async function lookupMember() {
     const mobile = customerMobileRef.current.trim()
+    const name = customerNameRef.current.trim()
     if (!mobile) {
       setMemberHint('')
+      setMemberIsNew(false)
       return
     }
     try {
       const c = await customersApi.lookup(mobile)
-      setCustomerName(c.name)
-      setMemberHint(`${c.membershipCode} · ${c.visitCount} visits`)
-      setMessage(`Member · ${c.name || c.mobile}`)
+      applyMember(c, false)
     } catch {
-      setMemberHint('New member — saved on charge')
+      // Mobile not in the list — create now if they already typed a name.
+      if (name) {
+        await saveNewMember()
+        return
+      }
+      setMemberIsNew(true)
+      setMemberHint('Not found — type a name, then Save')
+      requestAnimationFrame(() => memberNameRef.current?.focus())
     }
   }
 
@@ -528,14 +581,19 @@ export default function PosPage() {
         customerName={customerName}
         customerMobile={customerMobile}
         memberHint={memberHint}
+        memberIsNew={memberIsNew}
+        memberSaving={memberSaving}
         memberRef={memberRef}
+        memberNameRef={memberNameRef}
         onClearMember={clearMember}
         onCustomerMobile={(v) => {
           setCustomerMobile(v)
           setMemberHint('')
+          setMemberIsNew(false)
         }}
         onCustomerName={setCustomerName}
         onLookupMember={() => void lookupMember()}
+        onSaveMember={() => void saveNewMember()}
         onDiscount={setDiscountPct}
         onPay={setPaymentMethod}
         onCharge={() => charge()}
