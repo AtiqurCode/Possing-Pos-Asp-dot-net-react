@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { getErrorMessage } from '../api/client'
 import { customersApi, productsApi, reportsApi, salesApi } from '../api/endpoints'
@@ -32,13 +32,16 @@ export default function PosPage() {
   const [lastSale, setLastSale] = useState<Sale | null>(null)
   const [showKeys, setShowKeys] = useState(false)
 
-  cartRef.current = cart
-  payRef.current = paymentMethod
-  discountRef.current = discountPct
-  lastSaleRef.current = lastSale
-  selectedRef.current = selectedIdx
-  customerNameRef.current = customerName
-  customerMobileRef.current = customerMobile
+  // Keep latest values for keyboard / mutation callbacks without reading refs during render
+  useEffect(() => {
+    cartRef.current = cart
+    payRef.current = paymentMethod
+    discountRef.current = discountPct
+    lastSaleRef.current = lastSale
+    selectedRef.current = selectedIdx
+    customerNameRef.current = customerName
+    customerMobileRef.current = customerMobile
+  }, [cart, paymentMethod, discountPct, lastSale, selectedIdx, customerName, customerMobile])
 
   const { data: products = [] } = useQuery({
     queryKey: ['products-pos'],
@@ -54,7 +57,7 @@ export default function PosPage() {
   )
   const itemCount = useMemo(() => cart.reduce((s, l) => s + l.qty, 0), [cart])
   const vatLabel = inclusive ? `VAT incl. (${vatPercent}%)` : `VAT (${vatPercent}%)`
-  const canCharge = cart.length > 0 && !pendingRef.current
+  const canCharge = cart.length > 0
   const quick = products.filter((p) => p.isActive && p.quantity > 0).slice(0, 12)
 
   function focusScan() {
@@ -215,11 +218,17 @@ export default function PosPage() {
     },
   })
 
-  function charge(pay: 'Cash' | 'Card' = payRef.current) {
-    if (cartRef.current.length === 0 || pendingRef.current || checkout.isPending) return
+  const checkoutRef = useRef(checkout)
+  useEffect(() => {
+    checkoutRef.current = checkout
+  }, [checkout])
+
+  const charge = useCallback((pay: 'Cash' | 'Card' = payRef.current) => {
+    const current = checkoutRef.current
+    if (cartRef.current.length === 0 || pendingRef.current || current.isPending) return
     setPaymentMethod(pay)
-    checkout.mutate(pay)
-  }
+    current.mutate(pay)
+  }, [])
 
   function onScanSubmit(e: FormEvent) {
     e.preventDefault()
@@ -350,7 +359,7 @@ export default function PosPage() {
 
     window.addEventListener('keydown', onKey, true)
     return () => window.removeEventListener('keydown', onKey, true)
-  }, [checkout])
+  }, [charge])
 
   useEffect(() => {
     const onVis = () => {
