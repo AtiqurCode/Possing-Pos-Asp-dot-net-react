@@ -24,18 +24,19 @@ Point-of-sale system for retail counters: catalog & stock, keyboard-first sell s
 
 ## Screens
 
-Same order as the top nav. Each shot is the live page for that route.
+Same order as the top nav. The sale slip sits right after Sell, because that is what **CHARGE** prints.
 
 | # | Screen | Route | What you use it for |
 |---|--------|-------|---------------------|
 | 1 | [Register](#1-register) | `/` | Shift snapshot: today, last 7 days, payment mix, low stock |
 | 2 | [Sell](#2-sell) | `/pos` | Scan, cart, member, discount, VAT, charge |
-| 3 | [Products](#3-products) | `/products` | Catalog, inline price/qty, receive & missing |
-| 4 | [Inventory](#4-inventory) | `/inventory` | Append-only ledger: received, sold, missing, adjustment |
-| 5 | [Reports](#5-reports) | `/reports` | Month charts + PDF |
-| 6 | [Settings](#6-settings) | `/settings` | Store identity, currency, VAT mode (Admin) |
+| 3 | [Sale slip](#3-sale-slip) | **F5** / Receipts | 58mm thermal PDF for the last sale |
+| 4 | [Products](#4-products) | `/products` | Catalog, inline price/qty, receive & missing |
+| 5 | [Inventory](#5-inventory) | `/inventory` | Append-only ledger: received, sold, missing, adjustment |
+| 6 | [Reports](#6-reports) | `/reports` | Month charts + A4 PDF |
+| 7 | [Settings](#7-settings) | `/settings` | Store identity, currency, VAT mode (Admin) |
 
-Members (`/customers`), Catalog (`/categories`), and Receipts (`/sales`) are in the nav and covered under [Features](#features). They are not pictured here.
+Members (`/customers`) and Catalog (`/categories`) are in the nav and covered under [Features](#features). Receipts (`/sales`) is the list of sales; the slip it opens is [below](#3-sale-slip).
 
 ### 1. Register
 
@@ -49,25 +50,31 @@ Keyboard-first counter. Scan box accepts SKU, sequence `#`, or `qty*code` (`3*SK
 
 ![Sell screen: cart with Mineral Water, Black Coffee, Mango Juice, and Masala Chips; member Karim; 5% discount; VAT 5%; amount due BDT 224.44; Cash charge](docs/screenshots/sell.png)
 
-### 3. Products
+### 3. Sale slip
+
+58mm continuous PDF from QuestPDF. Store name, address, and phone come from Settings. The body is the order number, cashier, customer, line prices (qty shown when more than 1), subtotal, discount, VAT, total, payment method, and item count. **F5** on Sell reprints the last one. The same file is available from Receipts.
+
+![Sale slip INV-20261129-0001 for Possing Store: Karim, cash, 5% discount, 5% VAT, total BDT 316.70](docs/screenshots/slip.png)
+
+### 4. Products
 
 Full catalog with on-hand qty. Search by name, SKU, or sequence. **Low stock only** filters the list. Admins edit price and qty inline; qty changes write an **Adjustment** movement. **Receive / Missing** and **Add product** are admin actions. Status flips to **Low** when qty is at or under the minimum (Energy Drink, Apple Juice in the shot).
 
 ![Products catalog: image, sequence, SKU, name, category, inline price and qty, status, Edit and Deactivate](docs/screenshots/products.png)
 
-### 4. Inventory
+### 5. Inventory
 
 Audit trail, not a second stock editor. Summary cards: received, sold, missing, on hand, net of the ledger. The form posts a **Receive** or **Missing** line (product, qty, note). Filters slice the history by product and type. Every row keeps qty, before → after, note, user, and time, so a future count can be reconciled against the ledger.
 
 ![Inventory history: received 50, sold 11, missing 0, on hand 885, net 39, plus recent Received and Sold rows](docs/screenshots/inventory.png)
 
-### 5. Reports
+### 6. Reports
 
-Month view for a chosen year and month. Headline numbers (sales, transactions, average ticket, discounts), then daily trend, payment mix, sales by category, and top products. **Download PDF** exports the same month as an A4 table. Individual sale slips are printed from the Sell screen (**F5**) or from Receipts.
+Month view for a chosen year and month. Headline numbers (sales, transactions, average ticket, discounts), then daily trend, payment mix, sales by category, and top products. **Download PDF** exports the same month as an A4 table. The per-sale thermal slip is the [sale slip](#3-sale-slip) above, not this report.
 
 ![Sales reports for November 2026: BDT 1638 across 14 transactions, daily trend, cash payment mix, beverages vs snacks, top products Cola and Potato Chips](docs/screenshots/reports.png)
 
-### 6. Settings
+### 7. Settings
 
 Admin only. Store name, address, and phone print on slips. **Currency** (here `BDT`) and **VAT %** drive every charge.
 
@@ -440,7 +447,7 @@ Possing/
 │   ├── nginx.conf        # Docker SPA + API proxy
 │   └── Dockerfile
 ├── Dockerfile            # API image
-├── docs/screenshots/     # README screen tour (register, sell, products, …)
+├── docs/screenshots/     # README screen tour (register, sell, slip, …)
 ├── docker-compose.yml
 ├── appsettings.json
 ├── .env.example
