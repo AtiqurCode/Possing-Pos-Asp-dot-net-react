@@ -8,16 +8,75 @@ Point-of-sale system for retail counters: catalog & stock, keyboard-first sell s
 
 ## Table of contents
 
-1. [Features](#features)
-2. [Architecture](#architecture)
-3. [Implementation details](#implementation-details)
-4. [Requirements](#requirements)
-5. [Run steps](#run-steps)
-6. [Default accounts & URLs](#default-accounts--urls)
-7. [Configuration](#configuration)
-8. [API map](#api-map)
-9. [Keyboard shortcuts (Sell)](#keyboard-shortcuts-sell)
-10. [Project layout](#project-layout)
+1. [Screens](#screens)
+2. [Features](#features)
+3. [Architecture](#architecture)
+4. [Implementation details](#implementation-details)
+5. [Requirements](#requirements)
+6. [Run steps](#run-steps)
+7. [Default accounts & URLs](#default-accounts--urls)
+8. [Configuration](#configuration)
+9. [API map](#api-map)
+10. [Keyboard shortcuts (Sell)](#keyboard-shortcuts-sell)
+11. [Project layout](#project-layout)
+
+---
+
+## Screens
+
+Same order as the top nav. Each shot is the live page for that route.
+
+| # | Screen | Route | What you use it for |
+|---|--------|-------|---------------------|
+| 1 | [Register](#1-register) | `/` | Shift snapshot: today, last 7 days, payment mix, low stock |
+| 2 | [Sell](#2-sell) | `/pos` | Scan, cart, member, discount, VAT, charge |
+| 3 | [Products](#3-products) | `/products` | Catalog, inline price/qty, receive & missing |
+| 4 | [Inventory](#4-inventory) | `/inventory` | Append-only ledger: received, sold, missing, adjustment |
+| 5 | [Reports](#5-reports) | `/reports` | Month charts + PDF |
+| 6 | [Settings](#6-settings) | `/settings` | Store identity, currency, VAT mode (Admin) |
+
+Members (`/customers`), Catalog (`/categories`), and Receipts (`/sales`) are in the nav and covered under [Features](#features). They are not pictured here.
+
+### 1. Register
+
+Home after sign-in. Four counters (today, tickets, last 7 days, low-stock count), a 7-day sales bar chart, today's payment mix, and the products already under their minimum. **Open Sell screen** goes to `/pos`.
+
+![Register overview: today BDT 0, 0 tickets, last 7 days BDT 1638, 7 low-stock items, weekly sales chart, and the low-stock table](docs/screenshots/register.png)
+
+### 2. Sell
+
+Keyboard-first counter. Scan box accepts SKU, sequence `#`, or `qty*code` (`3*SKU`). Cart on the left, charge panel on the right: optional member (mobile lookup, name, membership code, visits), discount chips (0 / 5 / 10 / 15%), Cash or Card, then **CHARGE**. VAT % and exclusive/inclusive mode come from Settings, not from this screen. Quick-pick tiles sit under the cart. **F4** clears, **F5** reprints the last 58mm slip.
+
+![Sell screen: cart with Mineral Water, Black Coffee, Mango Juice, and Masala Chips; member Karim; 5% discount; VAT 5%; amount due BDT 224.44; Cash charge](docs/screenshots/sell.png)
+
+### 3. Products
+
+Full catalog with on-hand qty. Search by name, SKU, or sequence. **Low stock only** filters the list. Admins edit price and qty inline; qty changes write an **Adjustment** movement. **Receive / Missing** and **Add product** are admin actions. Status flips to **Low** when qty is at or under the minimum (Energy Drink, Apple Juice in the shot).
+
+![Products catalog: image, sequence, SKU, name, category, inline price and qty, status, Edit and Deactivate](docs/screenshots/products.png)
+
+### 4. Inventory
+
+Audit trail, not a second stock editor. Summary cards: received, sold, missing, on hand, net of the ledger. The form posts a **Receive** or **Missing** line (product, qty, note). Filters slice the history by product and type. Every row keeps qty, before → after, note, user, and time, so a future count can be reconciled against the ledger.
+
+![Inventory history: received 50, sold 11, missing 0, on hand 885, net 39, plus recent Received and Sold rows](docs/screenshots/inventory.png)
+
+### 5. Reports
+
+Month view for a chosen year and month. Headline numbers (sales, transactions, average ticket, discounts), then daily trend, payment mix, sales by category, and top products. **Download PDF** exports the same month as an A4 table. Individual sale slips are printed from the Sell screen (**F5**) or from Receipts.
+
+![Sales reports for November 2026: BDT 1638 across 14 transactions, daily trend, cash payment mix, beverages vs snacks, top products Cola and Potato Chips](docs/screenshots/reports.png)
+
+### 6. Settings
+
+Admin only. Store name, address, and phone print on slips. **Currency** (here `BDT`) and **VAT %** drive every charge.
+
+- **Exclusive** — shelf price is net; the register adds VAT on sale.
+- **Inclusive** — shelf price already includes VAT; the charge stays the shelf total and VAT is only split out on the slip.
+
+Saved values live in `AppSettings` and override the `Store` seed in `appsettings.json`.
+
+![Settings: Possing Store, Dhaka, BDT, VAT 5%, exclusive tax selected](docs/screenshots/settings.png)
 
 ---
 
@@ -381,6 +440,7 @@ Possing/
 │   ├── nginx.conf        # Docker SPA + API proxy
 │   └── Dockerfile
 ├── Dockerfile            # API image
+├── docs/screenshots/     # README screen tour (register, sell, products, …)
 ├── docker-compose.yml
 ├── appsettings.json
 ├── .env.example
