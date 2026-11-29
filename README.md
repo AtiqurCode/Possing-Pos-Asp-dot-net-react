@@ -4,21 +4,28 @@ Point-of-sale system for retail counters: catalog & stock, keyboard-first sell s
 
 **Stack:** ASP.NET Core 10 · React 19 (Vite) · PostgreSQL 16 · Docker Compose · QuestPDF · JWT
 
+## Demo
+
+[~5 min walkthrough](https://www.loom.com/share/4fa31ad691734c1faec7c5469230338a) of sell, stock, inventory, reports, and settings.
+
+[![POS System Demo and Features - Possing](https://cdn.loom.com/sessions/thumbnails/4fa31ad691734c1faec7c5469230338a-0f550d66b2536962.gif)](https://www.loom.com/share/4fa31ad691734c1faec7c5469230338a)
+
 ---
 
 ## Table of contents
 
-1. [Screens](#screens)
-2. [Features](#features)
-3. [Architecture](#architecture)
-4. [Implementation details](#implementation-details)
-5. [Requirements](#requirements)
-6. [Run steps](#run-steps)
-7. [Default accounts & URLs](#default-accounts--urls)
-8. [Configuration](#configuration)
-9. [API map](#api-map)
-10. [Keyboard shortcuts (Sell)](#keyboard-shortcuts-sell)
-11. [Project layout](#project-layout)
+1. [Demo](#demo)
+2. [Screens](#screens)
+3. [Features](#features)
+4. [Architecture](#architecture)
+5. [Implementation details](#implementation-details)
+6. [Requirements](#requirements)
+7. [Run steps](#run-steps)
+8. [Default accounts & URLs](#default-accounts--urls)
+9. [Configuration](#configuration)
+10. [API map](#api-map)
+11. [Keyboard shortcuts (Sell)](#keyboard-shortcuts-sell)
+12. [Project layout](#project-layout)
 
 ---
 
