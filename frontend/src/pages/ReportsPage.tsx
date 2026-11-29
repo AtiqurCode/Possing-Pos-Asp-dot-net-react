@@ -22,9 +22,8 @@ const COLORS = ['#1f6feb', '#1b7f4a', '#c47a00', '#7c3aed', '#0891b2', '#be123c'
 
 export default function ReportsPage() {
   const { currency } = useStoreSettings()
-  const now = new Date()
-  const [year, setYear] = useState(now.getFullYear())
-  const [month, setMonth] = useState(now.getMonth() + 1)
+  const [year, setYear] = useState(() => new Date().getFullYear())
+  const [month, setMonth] = useState(() => new Date().getMonth() + 1)
 
   const { data, isLoading, error, refetch, isFetching } = useQuery({
     queryKey: ['analytics', year, month],
