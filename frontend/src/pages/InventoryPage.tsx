@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { getErrorMessage } from '../api/client'
 import { inventoryApi, productsApi } from '../api/endpoints'
 import { useAuth } from '../auth/AuthContext'
+import ProductSelect from '../components/ProductSelect'
 import type { StockMovementType } from '../types'
 
 const TYPES: Array<StockMovementType | 'All'> = ['All', 'Received', 'Sold', 'Missing', 'Adjustment']
@@ -121,20 +122,15 @@ export default function InventoryPage() {
         <form onSubmit={onSubmit} className="panel p-3 grid md:grid-cols-[1fr_100px_1fr_auto_auto] gap-2 items-end">
           <div>
             <label className="field-label" htmlFor="inv-product">Product</label>
-            <select
+            <ProductSelect
               id="inv-product"
-              className="field"
+              products={activeProducts}
               value={formProductId}
-              onChange={(e) => setFormProductId(e.target.value)}
+              onChange={setFormProductId}
+              emptyLabel="Select…"
+              showQty
               required
-            >
-              <option value="">Select…</option>
-              {activeProducts.map((p) => (
-                <option key={p.id} value={p.id}>
-                  #{p.sequenceNumber} {p.name} ({p.quantity})
-                </option>
-              ))}
-            </select>
+            />
           </div>
           <div>
             <label className="field-label" htmlFor="inv-qty">Qty</label>
@@ -187,19 +183,13 @@ export default function InventoryPage() {
       <div className="panel p-3 flex flex-wrap gap-2 items-end">
         <div className="min-w-[200px] flex-1">
           <label className="field-label" htmlFor="filter-product">Filter product</label>
-          <select
+          <ProductSelect
             id="filter-product"
-            className="field"
+            products={activeProducts}
             value={productId}
-            onChange={(e) => setProductId(e.target.value)}
-          >
-            <option value="">All products</option>
-            {activeProducts.map((p) => (
-              <option key={p.id} value={p.id}>
-                #{p.sequenceNumber} {p.name}
-              </option>
-            ))}
-          </select>
+            onChange={setProductId}
+            emptyLabel="All products"
+          />
         </div>
         <div className="flex flex-wrap gap-1">
           {TYPES.map((t) => (
